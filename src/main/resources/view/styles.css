@@ -130,6 +130,6 @@
 
 /* Mensajes de validación */
 .error-label {
-    -fx-text-fill: #963232;
+    -fx-text-fill: #952f2f;
     -fx-font-weight: bold;
 }
