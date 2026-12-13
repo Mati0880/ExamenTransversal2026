@@ -3,8 +3,8 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- VISTA TEMPORAL: solo sirve para probar que la app abre.-->
-
+<!-- VISTA TEMPORAL: solo sirve para probar que la app abre.
+     El companero de las vistas la reemplaza por la tabla real. -->
 <VBox alignment="CENTER" prefHeight="500.0" prefWidth="800.0"
       xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
     <Label styleClass="titulo" text="SmartPhone Store"/>
