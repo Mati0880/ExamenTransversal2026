@@ -152,10 +152,10 @@
                     <HBox alignment="CENTER_LEFT" spacing="12.0">
                         <Label fx:id="lblErrorForm" styleClass="error-label" text="" wrapText="true" HBox.hgrow="ALWAYS" />
                         <Button fx:id="btnCancelar" onAction="#onCancelar" text="Cancelar" />
-                        <Button fx:id="btnGuardar" onAction="#onGuardar" styleClass="button-success" text="Guardar Registro" />
+                        <Button fx :id="btnGuardar" onAction="#onGuardar" styleClass="button-success" text="Guardar Registro" />
                     </HBox>
                 </VBox>
             </content>
-        </ScrollPane>
+        </ScrollPane> 
     </center>
 </BorderPane>

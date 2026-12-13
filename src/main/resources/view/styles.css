@@ -15,7 +15,7 @@
 .indicator-value {
     -fx-font-size: 16px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1b365d;
+    -fx-text-fill: #1c3a65;
 }
 
 /* Subpaneles de campos específicos por tipo en formulario */
@@ -36,5 +36,5 @@
 }
 
 .estado-final {
-    -fx-background-color: #d8ebd9;
+    -fx-background-color: #d2ead2;
 }
