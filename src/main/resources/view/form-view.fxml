@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="640.0" prefWidth="760.0" stylesheets="@styles.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.empresaduoc.smartphonestore.controller.FormController">
+
+    <!-- Encabezado -->
+    <top>
+        <VBox styleClass="header-bar">
+            <Label fx:id="lblTituloForm" styleClass="title-label" text="Registro de Equipo / Servicio" />
+            <Label styleClass="subtitle-label" text="Complete los datos obligatorios según el tipo seleccionado" />
+        </VBox>
+    </top>
+
+    <!-- Formulario con scroll -->
+    <center>
+        <ScrollPane fitToWidth="true">
+            <content>
+                <VBox spacing="14.0">
+                    <padding>
+                        <Insets bottom="18.0" left="22.0" right="22.0" top="18.0" />
+                    </padding>
+
+                    <!-- Bloque 1: Datos Generales -->
+                    <VBox spacing="10.0" styleClass="card-panel">
+                        <Label styleClass="section-title" text="1. Datos Generales" />
+                        <GridPane hgap="14.0" vgap="10.0">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50.0" />
+                                <ColumnConstraints percentWidth="50.0" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
+
+                            <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label text="Identificador Único *:" />
+                                <TextField fx:id="txtIdentificador" promptText="Ej: SPH-001" />
+                            </VBox>
+
+                            <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label text="Tipo *:" />
+                                <ComboBox fx:id="cmbTipo" maxWidth="Infinity" onAction="#onCambioTipo" promptText="Seleccione un tipo..." />
+                            </VBox>
+
+                            <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <Label text="Marca / Dato Común 1 *:" />
+                                <TextField fx:id="txtDatoComun1" promptText="Ej: Samsung, Apple, Xiaomi" />
+                            </VBox>
+
+                            <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <Label text="Modelo / Dato Común 2 *:" />
+                                <TextField fx:id="txtDatoComun2" promptText="Ej: Galaxy S24, iPhone 15" />
+                            </VBox>
+
+                            <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                <Label text="Valor Base / Dato Numérico *:" />
+                                <TextField fx:id="txtDatoComun3" promptText="Ej: 450000" />
+                            </VBox>
+
+                            <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                <Label text="Estado *:" />
+                                <ComboBox fx:id="cmbEstado" maxWidth="Infinity" promptText="Estado inicial" />
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+
+                    <!-- Bloque 2: Datos Propios por Tipo -->
+                    <VBox spacing="10.0" styleClass="card-panel">
+                        <Label styleClass="section-title" text="2. Datos Específicos según Tipo" />
+
+                        <HBox spacing="14.0">
+                            <VBox fx:id="boxSubtipo1" disable="true" spacing="8.0" styleClass="subtype-box" HBox.hgrow="ALWAYS">
+                                <Label styleClass="indicator-title" text="Opciones Tipo 1" />
+                                <Label text="Atributo Específico A *:" />
+                                <TextField fx:id="txtTipo1CampoA" promptText="Dato propio 1" />
+                                <Label text="Atributo Específico B *:" />
+                                <TextField fx:id="txtTipo1CampoB" promptText="Dato propio 2" />
+                            </VBox>
+
+                            <VBox fx:id="boxSubtipo2" disable="true" spacing="8.0" styleClass="subtype-box" HBox.hgrow="ALWAYS">
+                                <Label styleClass="indicator-title" text="Opciones Tipo 2" />
+                                <Label text="Atributo Específico A *:" />
+                                <TextField fx:id="txtTipo2CampoA" promptText="Dato propio 1" />
+                                <Label text="Atributo Específico B *:" />
+                                <TextField fx:id="txtTipo2CampoB" promptText="Dato propio 2" />
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Bloque 3: Entidad Relacionada -->
+                    <VBox spacing="10.0" styleClass="card-panel">
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <Label styleClass="section-title" text="3. Entidad Relacionada (Cliente / Proveedor)" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <CheckBox fx:id="chkNuevaEntidad" onAction="#onToggleNuevaEntidad" text="Registrar nueva entidad ahora" />
+                        </HBox>
+
+                        <VBox spacing="4.0">
+                            <Label text="Seleccionar Existente:" />
+                            <ComboBox fx:id="cmbEntidadExistente" maxWidth="Infinity" promptText="Seleccione de la lista..." />
+                        </VBox>
+
+                        <Separator />
+
+                        <GridPane fx:id="gridNuevaEntidad" disable="true" hgap="14.0" vgap="8.0">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="34.0" />
+                                <ColumnConstraints percentWidth="33.0" />
+                                <ColumnConstraints percentWidth="33.0" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints />
+                            </rowConstraints>
+
+                            <VBox spacing="4.0" GridPane.columnIndex="0">
+                                <Label text="RUT / Código *:" />
+                                <TextField fx:id="txtEntidadId" promptText="12345678-9" />
+                            </VBox>
+
+                            <VBox spacing="4.0" GridPane.columnIndex="1">
+                                <Label text="Nombre Completo *:" />
+                                <TextField fx:id="txtEntidadNombre" promptText="Nombre y Apellido" />
+                            </VBox>
+
+                            <VBox spacing="4.0" GridPane.columnIndex="2">
+                                <Label text="Teléfono / Contacto *:" />
+                                <TextField fx:id="txtEntidadContacto" promptText="912345678" />
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+
+                    <!-- Mensajes de validación y botones -->
+                    <HBox alignment="CENTER_LEFT" spacing="12.0">
+                        <Label fx:id="lblErrorForm" styleClass="error-label" text="" wrapText="true" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnCancelar" onAction="#onCancelar" text="Cancelar" />
+                        <Button fx:id="btnGuardar" onAction="#onGuardar" styleClass="button-success" text="Guardar Registro" />
+                    </HBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

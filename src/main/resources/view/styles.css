@@ -1,135 +1,40 @@
-/* =========================================================
-   Hoja de estilos Retro Clásico - SmartPhone Store (DSY1102)
-   ========================================================= */
-
-.root {
-    -fx-font-family: "Tahoma", "Verdana", sans-serif;
-    -fx-font-size: 12.5px;
-    -fx-background-color: #dcd8ce;
-    -fx-text-fill: #1c1b18;
+/* Barra de indicadores permanentes */
+.indicator-bar {
+    -fx-background-color: #eae6dc;
+    -fx-border-color: #ffffff #8c867a #8c867a #ffffff;
+    -fx-border-width: 1.5;
+    -fx-padding: 10 16 10 16;
 }
 
-/* Barra superior estilo menú clásico */
-.header-bar {
-    -fx-background-color: #1b365d;
-    -fx-border-color: #3b5984 #0e1e36 #0e1e36 #3b5984;
-    -fx-border-width: 0 0 2 0;
-    -fx-padding: 14 20 14 20;
-}
-
-.title-label {
-    -fx-font-size: 19px;
+.indicator-title {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #4a473f;
     -fx-font-weight: bold;
-    -fx-text-fill: #f5f2eb;
 }
 
-.subtitle-label {
-    -fx-font-size: 12px;
-    -fx-text-fill: #c7d2e0;
-}
-
-.section-title {
-    -fx-font-size: 14.5px;
+.indicator-value {
+    -fx-font-size: 16px;
     -fx-font-weight: bold;
     -fx-text-fill: #1b365d;
 }
 
-/* Contenedores con marco clásico sutil */
-.card-panel {
-    -fx-background-color: #eae6dc;
-    -fx-background-radius: 2;
-    -fx-border-color: #ffffff #8c867a #8c867a #ffffff;
-    -fx-border-width: 1.5;
-    -fx-border-radius: 2;
-    -fx-padding: 16;
+/* Subpaneles de campos específicos por tipo en formulario */
+.subtype-box {
+    -fx-background-color: #e2ddd1;
+    -fx-border-color: #8c867a #ffffff #ffffff #8c867a;
+    -fx-border-width: 1;
+    -fx-padding: 12;
 }
 
-/* Botones con relieve retro discreto */
-.button {
-    -fx-background-color: #d4cfc3;
-    -fx-background-insets: 0;
-    -fx-background-radius: 2;
-    -fx-border-color: #ffffff #7a7469 #7a7469 #ffffff;
-    -fx-border-width: 1.5;
-    -fx-border-radius: 2;
-    -fx-text-fill: #1c1b18;
-    -fx-font-weight: bold;
-    -fx-padding: 6 14 6 14;
-    -fx-cursor: hand;
+/* Estados visuales en filas de tabla (variante I2) */
+.estado-inicial {
+    -fx-background-color: #f3ecd2;
 }
 
-.button:hover {
-    -fx-background-color: #dfdbd0;
+.estado-proceso {
+    -fx-background-color: #d9e6f2;
 }
 
-.button:pressed {
-    -fx-border-color: #7a7469 #ffffff #ffffff #7a7469;
-}
-
-.button-primary {
-    -fx-background-color: #2b4c7e;
-    -fx-border-color: #5c7fb3 #172b4a #172b4a #5c7fb3;
-    -fx-text-fill: #f5f2eb;
-}
-
-.button-primary:hover {
-    -fx-background-color: #355b94;
-}
-
-.button-success {
-    -fx-background-color: #2f6b43;
-    -fx-border-color: #5b9970 #193d25 #193d25 #5b9970;
-    -fx-text-fill: #f5f2eb;
-}
-
-.button-success:hover {
-    -fx-background-color: #387d4f;
-}
-
-.button-danger {
-    -fx-background-color: #963232;
-    -fx-border-color: #c45c5c #591b1b #591b1b #c45c5c;
-    -fx-text-fill: #f5f2eb;
-}
-
-.button-danger:hover {
-    -fx-background-color: #ab3a3a;
-}
-
-/* Campos de texto y selectores con borde hundido */
-.text-field, .combo-box {
-    -fx-background-color: #fbf9f3;
-    -fx-background-insets: 0;
-    -fx-background-radius: 1;
-    -fx-border-color: #7a7469 #ffffff #ffffff #7a7469;
-    -fx-border-width: 1.5;
-    -fx-border-radius: 1;
-    -fx-padding: 5 8 5 8;
-}
-
-.text-field:focused, .combo-box:focused {
-    -fx-border-color: #1b365d;
-}
-
-/* Tabla principal */
-.table-view {
-    -fx-background-color: #fbf9f3;
-    -fx-border-color: #7a7469 #ffffff #ffffff #7a7469;
-    -fx-border-width: 1.5;
-    -fx-border-radius: 1;
-}
-
-.table-view .column-header-background {
-    -fx-background-color: #243b55;
-}
-
-.table-view .column-header .label {
-    -fx-text-fill: #f5f2eb;
-    -fx-font-weight: bold;
-}
-
-/* Mensajes de validación */
-.error-label {
-    -fx-text-fill: #952f2f;
-    -fx-font-weight: bold;
+.estado-final {
+    -fx-background-color: #d8ebd9;
 }
