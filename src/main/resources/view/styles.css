@@ -1,0 +1,47 @@
+/* Hoja de estilos temporal */
+
+.root {
+    -color-fondo: #f4f6f8;
+    -color-primario: #1f6feb;
+    -color-primario-hover: #1558c0;
+    -color-texto: #1f2933;
+
+    -fx-background-color: -color-fondo;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 14px;
+}
+
+.titulo {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-texto;
+}
+
+.label {
+    -fx-text-fill: -color-texto;
+}
+
+.button {
+    -fx-background-color: -color-primario;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 8 18 8 18;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: -color-primario-hover;
+}
+
+.text-field, .combo-box {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #c5ccd3;
+}
+
+/* Mensajes de validacion del formulario */
+.mensaje-error {
+    -fx-text-fill: #c62828;
+    -fx-font-weight: bold;
+}
