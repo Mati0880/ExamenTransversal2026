@@ -1,4 +1,90 @@
-/* Barra de indicadores permanentes */
+.root {
+    -fx-font-family: "Segoe UI", Tahoma, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #dcd7cb;
+    -fx-text-fill: #24221e;
+}
+
+.header-bar {
+    -fx-background-color: #1c3a65;
+    -fx-padding: 14 20 14 20;
+    -fx-border-color: transparent transparent #8c867a transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+.title-label {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f7f4ec;
+}
+
+.subtitle-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #d4deec;
+}
+
+.card-panel {
+    -fx-background-color: #efece3;
+    -fx-border-color: #ffffff #8c867a #8c867a #ffffff;
+    -fx-border-width: 1.5;
+    -fx-padding: 12 14 12 14;
+}
+
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1c3a65;
+}
+
+.button {
+    -fx-background-color: #e4dfd3;
+    -fx-border-color: #ffffff #7a7468 #7a7468 #ffffff;
+    -fx-border-width: 1.5;
+    -fx-padding: 6 14 6 14;
+    -fx-text-fill: #22201c;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #ede9df;
+}
+
+.button-primary {
+    -fx-background-color: #244d82;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #5b82b5 #142c4c #142c4c #5b82b5;
+}
+
+.button-primary:hover {
+    -fx-background-color: #2e5d9b;
+}
+
+.button-success {
+    -fx-background-color: #2e6b43;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #5ca074 #1b4228 #1b4228 #5ca074;
+}
+
+.button-success:hover {
+    -fx-background-color: #388051;
+}
+
+.button-danger {
+    -fx-background-color: #9b2c2c;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #cc6666 #5e1818 #5e1818 #cc6666;
+}
+
+.button-danger:hover {
+    -fx-background-color: #b53636;
+}
+
+.error-label {
+    -fx-text-fill: #a11f1f;
+    -fx-font-weight: bold;
+}
+
 .indicator-bar {
     -fx-background-color: #eae6dc;
     -fx-border-color: #ffffff #8c867a #8c867a #ffffff;
@@ -18,23 +104,9 @@
     -fx-text-fill: #1c3a65;
 }
 
-/* Subpaneles de campos específicos por tipo en formulario */
 .subtype-box {
     -fx-background-color: #e2ddd1;
     -fx-border-color: #8c867a #ffffff #ffffff #8c867a;
     -fx-border-width: 1;
     -fx-padding: 12;
-}
-
-/* Estados visuales en filas de tabla (variante I2) */
-.estado-inicial {
-    -fx-background-color: #f3ecd2;
-}
-
-.estado-proceso {
-    -fx-background-color: #d9e6f2;
-}
-
-.estado-final {
-    -fx-background-color: #d2ead2;
 }
