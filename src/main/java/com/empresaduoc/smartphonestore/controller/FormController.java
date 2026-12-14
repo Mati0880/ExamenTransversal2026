@@ -1,6 +1,8 @@
 package com.empresaduoc.smartphonestore.controller;
 
+import com.empresaduoc.smartphonestore.app.AppContext;
 import com.empresaduoc.smartphonestore.app.AppNavigator;
+import com.empresaduoc.smartphonestore.exception.AccesoDatosException;
 import com.empresaduoc.smartphonestore.exception.ValidacionException;
 import com.empresaduoc.smartphonestore.model.EstadoSmartphone;
 import com.empresaduoc.smartphonestore.model.GamaAlta;
@@ -9,6 +11,7 @@ import com.empresaduoc.smartphonestore.model.GamaMedia;
 import com.empresaduoc.smartphonestore.model.Marca;
 import com.empresaduoc.smartphonestore.model.Smartphone;
 import com.empresaduoc.smartphonestore.model.TipoGama;
+import com.empresaduoc.smartphonestore.repository.SmartphoneRepository;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -52,6 +55,7 @@ public class FormController {
     @FXML private Button btnVolver;
     @FXML private Button btnGuardar;
 
+    private final SmartphoneRepository repositorio = AppContext.getRepositorio();
     private Smartphone smartphoneEnEdicion;
 
     @FXML
@@ -59,8 +63,7 @@ public class FormController {
         cmbAlmacenamiento.setItems(FXCollections.observableArrayList(Smartphone.ALMACENAMIENTOS));
         cmbGama.setItems(FXCollections.observableArrayList(TipoGama.values()));
 
-        // TODO: reemplazar DatosTemporales.getMarcas() por el Repository del backend
-        cmbMarca.setItems(DatosTemporales.getMarcas());
+        cmbMarca.setItems(repositorio.getMarcas());
 
         cmbRamMedia.setItems(FXCollections.observableArrayList(GamaMedia.RAM_VALIDAS));
         cmbRamAlta.setItems(FXCollections.observableArrayList(GamaAlta.RAM_VALIDAS));
@@ -148,30 +151,25 @@ public class FormController {
             );
 
             // C5: validar que el código no esté repetido al registrar uno nuevo
-            if (smartphoneEnEdicion == null && DatosTemporales.existeCodigo(construido.getCodigo())) {
+            if (smartphoneEnEdicion == null && repositorio.existeCodigo(construido.getCodigo())) {
                 throw new ValidacionException("Ya existe un smartphone registrado con el código " + construido.getCodigo() + ".");
             }
 
             // Persistir la marca nueva solo cuando todas las validaciones del formulario pasaron (RF1)
             if (chkNuevaMarca.isSelected()) {
-                // TODO: reemplazar por registro de marca mediante el Repository del backend
-                Marca marcaGuardada = DatosTemporales.agregarMarca(
-                        marcaValidada.getNombre(),
-                        marcaValidada.getPaisOrigen()
-                );
+                Marca marcaGuardada = repositorio.registrarMarca(marcaValidada);
                 construido.setMarca(marcaGuardada);
             }
 
-            // TODO: reemplazar por guardar/actualizar mediante el Repository del backend
             if (smartphoneEnEdicion == null) {
-                DatosTemporales.agregarSmartphone(construido);
+                repositorio.registrar(construido);
             } else {
-                DatosTemporales.actualizarSmartphone(smartphoneEnEdicion, construido);
+                repositorio.actualizar(construido);
             }
 
             volverAlListado();
 
-        } catch (ValidacionException e) {
+        } catch (ValidacionException | AccesoDatosException e) {
             lblMensaje.setText(e.getMessage());
         } catch (IOException e) {
             lblMensaje.setText("Error al volver al listado: " + e.getMessage());
@@ -181,7 +179,7 @@ public class FormController {
     private Marca validarMarca() throws ValidacionException {
         if (chkNuevaMarca.isSelected()) {
             Marca nueva = new Marca(txtNuevaMarcaNombre.getText(), txtNuevaMarcaPais.getText());
-            for (Marca existente : DatosTemporales.getMarcas()) {
+            for (Marca existente : repositorio.getMarcas()) {
                 if (existente.getNombre().equalsIgnoreCase(nueva.getNombre())) {
                     throw new ValidacionException("Ya existe una marca registrada con el nombre '" + nueva.getNombre() + "'.");
                 }
