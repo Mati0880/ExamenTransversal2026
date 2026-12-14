@@ -1,9 +1,13 @@
 package com.empresaduoc.smartphonestore.controller;
 
+import com.empresaduoc.smartphonestore.app.AppContext;
 import com.empresaduoc.smartphonestore.app.AppNavigator;
+import com.empresaduoc.smartphonestore.exception.AccesoDatosException;
+import com.empresaduoc.smartphonestore.exception.ValidacionException;
 import com.empresaduoc.smartphonestore.model.EstadoSmartphone;
 import com.empresaduoc.smartphonestore.model.Smartphone;
 import com.empresaduoc.smartphonestore.model.TipoGama;
+import com.empresaduoc.smartphonestore.repository.SmartphoneRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.transformation.FilteredList;
@@ -47,6 +51,7 @@ public class ListaController {
     @FXML private Label lblSumaValores;
     @FXML private Label lblMensajeEstado;
 
+    private final SmartphoneRepository repositorio = AppContext.getRepositorio();
     private FilteredList<Smartphone> listaFiltrada;
 
     @FXML
@@ -75,8 +80,7 @@ public class ListaController {
         ));
         cmbFiltroGama.setValue(FILTRO_TODOS);
 
-        // TODO: reemplazar DatosTemporales.getSmartphones() por el Repository del backend
-        listaFiltrada = new FilteredList<>(DatosTemporales.getSmartphones(), p -> true);
+        listaFiltrada = new FilteredList<>(repositorio.getSmartphones(), p -> true);
         tblSmartphones.setItems(listaFiltrada);
 
         txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> aplicarFiltros());
@@ -167,14 +171,18 @@ public class ListaController {
         }
 
         EstadoSmartphone estadoAnterior = seleccionado.getEstado();
-        EstadoSmartphone estadoNuevo = estadoAnterior.siguiente();
-        seleccionado.setEstado(estadoNuevo);
+        try {
+            // El Repository cambia el estado y lo guarda en la base de datos
+            repositorio.avanzarEstado(seleccionado);
+        } catch (ValidacionException | AccesoDatosException e) {
+            lblMensajeEstado.setText(e.getMessage());
+            return;
+        }
 
-        // TODO: persistir el cambio de estado mediante el Repository del backend
         tblSmartphones.refresh();
         actualizarIndicadores();
         lblMensajeEstado.setText("Estado de " + seleccionado.getCodigo() + " actualizado: "
-                + estadoAnterior.getEtiqueta() + " -> " + estadoNuevo.getEtiqueta());
+                + estadoAnterior.getEtiqueta() + " -> " + seleccionado.getEstado().getEtiqueta());
     }
 
     @FXML
@@ -200,10 +208,13 @@ public class ListaController {
 
         Optional<ButtonType> respuesta = confirmacion.showAndWait();
         if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
-            // TODO: reemplazar por eliminación mediante el Repository del backend
-            DatosTemporales.eliminarSmartphone(seleccionado);
-            actualizarIndicadores();
-            lblMensajeEstado.setText("Smartphone " + seleccionado.getCodigo() + " eliminado.");
+            try {
+                repositorio.eliminar(seleccionado);
+                actualizarIndicadores();
+                lblMensajeEstado.setText("Smartphone " + seleccionado.getCodigo() + " eliminado.");
+            } catch (ValidacionException | AccesoDatosException e) {
+                lblMensajeEstado.setText(e.getMessage());
+            }
         }
     }
 
