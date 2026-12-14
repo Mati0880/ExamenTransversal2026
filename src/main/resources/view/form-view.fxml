@@ -34,8 +34,6 @@
                     <padding>
                         <Insets bottom="18.0" left="22.0" right="22.0" top="18.0" />
                     </padding>
-
-                    <!-- Datos generales del smartphone -->
                     <VBox spacing="10.0" styleClass="card-panel">
                         <Label styleClass="section-title" text="1. Datos Generales" />
 
@@ -76,8 +74,6 @@
                             </VBox>
                         </GridPane>
                     </VBox>
-
-                    <!-- Marca existente o registro de marca nueva en el momento (RF1) -->
                     <VBox spacing="10.0" styleClass="card-panel">
                         <HBox alignment="CENTER_LEFT" spacing="12.0">
                             <Label styleClass="section-title" text="2. Marca" />
@@ -112,8 +108,6 @@
                             </VBox>
                         </GridPane>
                     </VBox>
-
-                    <!-- Campos específicos por gama (RF6) -->
                     <VBox spacing="10.0" styleClass="card-panel">
                         <Label styleClass="section-title" text="3. Datos Propios según Gama" />
 
@@ -143,8 +137,6 @@
                             </VBox>
                         </HBox>
                     </VBox>
-
-                    <!-- Etiqueta de errores y botones Guardar / Volver -->
                     <HBox alignment="CENTER_LEFT" spacing="12.0">
                         <Label fx:id="lblMensaje" styleClass="error-label" text="" wrapText="true" HBox.hgrow="ALWAYS" />
                         <Button fx:id="btnVolver" onAction="#onVolver" text="Volver" />

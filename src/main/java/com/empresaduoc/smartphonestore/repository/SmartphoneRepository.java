@@ -13,14 +13,6 @@ import javafx.collections.ObservableList;
 import java.sql.SQLException;
 import java.util.Comparator;
 
-/**
- * Repository: guarda en memoria las colecciones con las que trabaja la aplicacion
- * y las mantiene sincronizadas con la base de datos a traves de los DAO.
- * Aqui viven las reglas de negocio de la variante R1 (avance de estado).
- *
- * Los DAO llegan por el constructor (inyeccion de dependencias): esta clase solo conoce las
- * INTERFACES, nunca las implementaciones con JDBC.
- */
 public class SmartphoneRepository {
 
     private final SmartphoneDAO smartphoneDAO;
@@ -42,9 +34,6 @@ public class SmartphoneRepository {
         }
     }
 
-    // ------------------------------------------------------------------ consultas
-
-    /** Lista de solo lectura: para modificarla hay que usar los metodos del repositorio. */
     public ObservableList<Smartphone> getSmartphones() {
         return FXCollections.unmodifiableObservableList(smartphones);
     }
@@ -53,14 +42,10 @@ public class SmartphoneRepository {
         return FXCollections.unmodifiableObservableList(marcas);
     }
 
-    /** Indica si ya hay un smartphone con ese codigo (C5). Sirve para validar antes de guardar. */
     public boolean existeCodigo(String codigo) {
         return indiceDe(codigo.trim().toUpperCase()) >= 0;
     }
 
-    // ------------------------------------------------------------------ smartphones
-
-    /** Registra un smartphone nuevo (RF1). El codigo no puede repetirse (C5). */
     public void registrar(Smartphone nuevo) throws ValidacionException, AccesoDatosException {
         try {
             if (smartphoneDAO.existeCodigo(nuevo.getCodigo())) {
@@ -73,11 +58,6 @@ public class SmartphoneRepository {
         smartphones.add(nuevo);
     }
 
-    /**
-     * Reemplaza los datos de un smartphone (RF4).
-     * R1: un smartphone en el ultimo estado (Vendido) no se puede editar,
-     * y el estado NO se cambia desde aqui: solo con avanzarEstado().
-     */
     public void actualizar(Smartphone nuevo) throws ValidacionException, AccesoDatosException {
         int posicion = indiceDe(nuevo.getCodigo());
         if (posicion < 0) {
@@ -96,7 +76,6 @@ public class SmartphoneRepository {
         smartphones.set(posicion, nuevo);
     }
 
-    /** R1: pasa el smartphone al siguiente estado del orden (Disponible -> Reservado -> Vendido). */
     public void avanzarEstado(Smartphone smartphone) throws ValidacionException, AccesoDatosException {
         EstadoSmartphone anterior = smartphone.getEstado();
         if (anterior.esUltimo()) {
@@ -115,7 +94,6 @@ public class SmartphoneRepository {
         }
     }
 
-    /** RF5. R1: un smartphone vendido no se puede eliminar. */
     public void eliminar(Smartphone smartphone) throws ValidacionException, AccesoDatosException {
         if (smartphone.getEstado().esUltimo()) {
             throw new ValidacionException("Un smartphone vendido no se puede eliminar.");
@@ -128,9 +106,6 @@ public class SmartphoneRepository {
         smartphones.removeIf(s -> s.getCodigo().equals(smartphone.getCodigo()));
     }
 
-    // ------------------------------------------------------------------ marcas
-
-    /** Registra una marca nueva sin salir del formulario (RF1). No se repiten nombres. */
     public Marca registrarMarca(Marca nueva) throws ValidacionException, AccesoDatosException {
         for (Marca existente : marcas) {
             if (existente.getNombre().equalsIgnoreCase(nueva.getNombre())) {
@@ -146,8 +121,6 @@ public class SmartphoneRepository {
             throw new AccesoDatosException("No se pudo guardar la marca en la base de datos.", e);
         }
     }
-
-    // ------------------------------------------------------------------ apoyo
 
     private int indiceDe(String codigo) {
         for (int i = 0; i < smartphones.size(); i++) {

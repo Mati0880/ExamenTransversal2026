@@ -17,15 +17,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Implementacion JDBC del DAO de smartphones.
- * Es la UNICA clase (junto con MarcaDAOImpl) que contiene sentencias SQL.
- * Todas las consultas usan PreparedStatement (con "?") para evitar inyeccion SQL,
- * y try-with-resources para que conexion, sentencia y resultado se cierren solos.
- */
 public class SmartphoneDAOImpl implements SmartphoneDAO {
 
-    // Una sola consulta trae todo: LEFT JOIN a las tres tablas de gama (solo una tendra datos por fila)
     private static final String SQL_LISTAR =
             "SELECT s.codigo, s.modelo, s.precio_base, s.almacenamiento_gb, s.gama, s.estado, "
           + "       m.id_marca, m.nombre AS marca_nombre, m.pais_origen, "
@@ -79,9 +72,6 @@ public class SmartphoneDAOImpl implements SmartphoneDAO {
         }
     }
 
-    // ------------------------------------------------------------------ escritura
-
-    /** Dos INSERT (smartphone + su tabla de gama) dentro de una transaccion: o se guardan ambos o ninguno. */
     @Override
     public void insertar(Smartphone s) throws SQLException {
         try (Connection con = ConexionBD.obtenerConexion()) {
@@ -97,10 +87,6 @@ public class SmartphoneDAOImpl implements SmartphoneDAO {
         }
     }
 
-    /**
-     * Actualiza la tabla base y rehace la fila de gama. Se borra de las tres tablas de gama
-     * y se inserta en la correcta, asi tambien funciona si el usuario cambia la gama.
-     */
     @Override
     public void actualizar(Smartphone s) throws SQLException {
         try (Connection con = ConexionBD.obtenerConexion()) {
@@ -131,7 +117,6 @@ public class SmartphoneDAOImpl implements SmartphoneDAO {
         }
     }
 
-    /** Las filas de gama se borran solas (ON DELETE CASCADE en el script SQL). */
     @Override
     public void eliminar(String codigo) throws SQLException {
         try (Connection con = ConexionBD.obtenerConexion();
@@ -140,8 +125,6 @@ public class SmartphoneDAOImpl implements SmartphoneDAO {
             ps.executeUpdate();
         }
     }
-
-    // ------------------------------------------------------------------ apoyo
 
     private void insertarBase(Connection con, Smartphone s) throws SQLException {
         try (PreparedStatement ps = con.prepareStatement(SQL_INSERTAR)) {
@@ -156,7 +139,6 @@ public class SmartphoneDAOImpl implements SmartphoneDAO {
         }
     }
 
-    /** Guarda los datos propios de la gama en SU tabla, segun la subclase del objeto. */
     private void insertarGama(Connection con, Smartphone s) throws SQLException {
         if (s instanceof GamaBaja baja) {
             try (PreparedStatement ps = con.prepareStatement(
@@ -185,7 +167,6 @@ public class SmartphoneDAOImpl implements SmartphoneDAO {
         }
     }
 
-    /** Convierte una fila del resultado en un objeto de la subclase correcta (GamaBaja, GamaMedia o GamaAlta). */
     private Smartphone mapear(ResultSet rs) throws SQLException {
         try {
             Marca marca = new Marca(rs.getInt("id_marca"), rs.getString("marca_nombre"), rs.getString("pais_origen"));

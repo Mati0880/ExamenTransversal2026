@@ -12,7 +12,6 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Implementacion JDBC del DAO de marcas (la entidad relacionada). */
 public class MarcaDAOImpl implements MarcaDAO {
 
     private static final String SQL_LISTAR =
@@ -38,7 +37,6 @@ public class MarcaDAOImpl implements MarcaDAO {
         return lista;
     }
 
-    /** RETURN_GENERATED_KEYS permite leer el id que MySQL asigno (AUTO_INCREMENT). */
     @Override
     public Marca insertar(Marca marca) throws SQLException {
         try (Connection con = ConexionBD.obtenerConexion();

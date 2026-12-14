@@ -29,8 +29,6 @@
             <padding>
                 <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
             </padding>
-
-            <!-- Buscador (RF3) y filtro por gama (I3) -->
             <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="card-panel">
                 <VBox spacing="4.0" HBox.hgrow="ALWAYS">
                     <Label styleClass="indicator-title" text="Buscar (Código o Marca):" />
@@ -47,8 +45,6 @@
                     <Button fx:id="btnLimpiarFiltros" onAction="#onLimpiarFiltros" text="Limpiar" />
                 </VBox>
             </HBox>
-
-            <!-- Tabla principal (RF2) y acciones (RF1, RF4, RF5, R1) -->
             <VBox spacing="10.0" styleClass="card-panel" VBox.vgrow="ALWAYS">
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
                     <Label styleClass="section-title" text="Smartphones Registrados" />
@@ -73,8 +69,6 @@
                     </columnResizePolicy>
                 </TableView>
             </VBox>
-
-            <!-- Indicadores y mensajes de estado -->
             <HBox alignment="CENTER_LEFT" spacing="24.0" styleClass="indicator-bar">
                 <VBox spacing="2.0">
                     <Label styleClass="indicator-title" text="TOTAL EQUIPOS" />
